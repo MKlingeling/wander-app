@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderführerin – Dashboard</title>
+<meta name="theme-color" content="#2E7D32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root{
+    --gruen:#2E7D32; --gruen-hell:#dcefd4; --gruen-mittel:#66BB6A; --gruen-dunkel:#1b5e20;
+    --bg:#eef4ea; --karte:rgba(255,255,255,0.92); --text:#213021; --grau:#6b776b;
+    --rot:#c62828; --gelb:#f9a825; --border:#dbe6d6;
+    --schatten:0 4px 18px rgba(30,60,30,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
+  body{
+    color:var(--text);line-height:1.55;min-height:100vh;
+    background:
+      linear-gradient(rgba(238,244,234,.55),rgba(238,244,234,.80)),
+      url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE2MDAgOTAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNhOGQ1YTIiLz4KPHN0b3Agb2Zmc2V0PSI0NSUiIHN0b3AtY29sb3I9IiNjZmU4YzQiLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZWVmNmU2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibTEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzVhOGE1NSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzNmNmIzYyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9Im0yIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2ZmEzNjgiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0ZDdhNDgiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjc2t5KSIvPgo8Y2lyY2xlIGN4PSIxMzAwIiBjeT0iMTgwIiByPSI5MCIgZmlsbD0iI2ZkZjZkOCIgb3BhY2l0eT0iMC43Ii8+CjwhLS0gZmVybmUgQmVyZ2UgLS0+CjxwYXRoIGQ9Ik0wIDQ4MCBMMjUwIDMwMCBMNDgwIDQ3MCBMNzIwIDI4MCBMOTgwIDQ2MCBMMTI1MCAzMDAgTDE2MDAgNDcwIEwxNjAwIDkwMCBMMCA5MDAgWiIgZmlsbD0idXJsKCNtMSkiIG9wYWNpdHk9IjAuNTUiLz4KPHBhdGggZD0iTTAgNTYwIEwyMDAgNDIwIEw0MzAgNTYwIEw2ODAgNDAwIEw5MjAgNTYwIEwxMTgwIDQxMCBMMTQwMCA1NjAgTDE2MDAgNDgwIEwxNjAwIDkwMCBMMCA5MDAgWiIgZmlsbD0idXJsKCNtMikiIG9wYWNpdHk9IjAuNyIvPgo8IS0tIEjDvGdlbCAtLT4KPHBhdGggZD0iTTAgNjQwIFE0MDAgNTYwIDgwMCA2NDAgVDE2MDAgNjQwIEwxNjAwIDkwMCBMMCA5MDAgWiIgZmlsbD0iIzVmOTI1NiIvPgo8cGF0aCBkPSJNMCA3MjAgUTQwMCA2NjAgODAwIDcyMCBUMTYwMCA3MjAgTDE2MDAgOTAwIEwwIDkwMCBaIiBmaWxsPSIjNGE3YTQzIi8+CjwhLS0gQsOkdW1lIHZvcm5lIC0tPgo8ZyBmaWxsPSIjMmU1YzJhIiBvcGFjaXR5PSIwLjkiPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjAsNjAwKSI+PHJlY3QgeD0iLTYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iNDAiIGZpbGw9IiM1YTNhMjIiLz48cG9seWdvbiBwb2ludHM9IjAsLTQwIC0zNCw0MCAzNCw0MCIvPjxwb2x5Z29uIHBvaW50cz0iMCwtMTAgLTI4LDYwIDI4LDYwIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAsNjQwKSI+PHJlY3QgeD0iLTYiIHk9IjU1IiB3aWR0aD0iMTIiIGhlaWdodD0iNDAiIGZpbGw9IiM1YTNhMjIiLz48cG9seWdvbiBwb2ludHM9IjAsLTMwIC0zMCw0MCAzMCw0MCIvPjxwb2x5Z29uIHBvaW50cz0iMCwwIC0yNSw1NSAyNSw1NSIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQwMCw2MTApIj48cmVjdCB4PSItNiIgeT0iNjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0NSIgZmlsbD0iIzVhM2EyMiIvPjxwb2x5Z29uIHBvaW50cz0iMCwtNDUgLTM2LDQwIDM2LDQwIi8+PHBvbHlnb24gcG9pbnRzPSIwLC0xNSAtMzAsNjAgMzAsNjAiLz48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMzAsNjUwKSI+PHJlY3QgeD0iLTUiIHk9IjUwIiB3aWR0aD0iMTAiIGhlaWdodD0iMzgiIGZpbGw9IiM1YTNhMjIiLz48cG9seWdvbiBwb2ludHM9IjAsLTI1IC0yNiw0MCAyNiw0MCIvPjxwb2x5Z29uIHBvaW50cz0iMCw1IC0yMiw1MCAyMiw1MCIvPjwvZz4KPC9nPgo8L3N2Zz4=');
+    background-size:cover; background-position:center top; background-attachment:fixed;
+  }
+  header{position:relative;background:linear-gradient(135deg,#2E7D32,#1b5e20);color:#fff;padding:20px 28px;display:flex;
+    align-items:center;gap:16px;box-shadow:0 4px 16px rgba(20,50,20,.3);}
+  header::after{content:'';position:absolute;}
+  header h1{font-size:1.45rem;font-weight:700;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.2);}
+  header .logo{font-size:2rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
+  nav{display:flex;gap:6px;background:rgba(255,255,255,0.82);backdrop-filter:blur(8px);
+    padding:12px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap;position:sticky;top:0;z-index:10;
+    box-shadow:0 2px 10px rgba(30,60,30,.08);}
+  nav button{background:none;border:none;padding:10px 18px;border-radius:8px;
+    font-size:.95rem;cursor:pointer;color:var(--grau);font-weight:600;transition:.15s;}
+  nav button:hover{background:var(--gruen-hell);color:var(--gruen);}
+  nav button.active{background:var(--gruen);color:#fff;}
+  main{padding:26px;max-width:1100px;margin:0 auto;}
+  .tab{display:none;animation:fade .25s;}
+  .tab.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  h2{color:var(--gruen-dunkel);margin-bottom:18px;font-size:1.4rem;font-weight:700;
+    padding-bottom:8px;border-bottom:2px solid var(--gruen-hell);display:inline-block;}
+  h3{color:var(--gruen);margin:18px 0 10px;font-size:1.05rem;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;}
+  .card{background:var(--karte);backdrop-filter:blur(6px);border-radius:16px;padding:22px;
+    box-shadow:var(--schatten);border-left:5px solid var(--gruen-mittel);transition:transform .18s,box-shadow .18s;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(30,60,30,.18);}
+  .card .label{font-size:.85rem;color:var(--grau);margin-bottom:6px;}
+  .card .value{font-size:1.7rem;font-weight:700;}
+  .card.pos{border-left-color:var(--gruen);}
+  .card.neg{border-left-color:var(--rot);}
+  .card.info{border-left-color:var(--gelb);}
+  table{width:100%;border-collapse:collapse;background:var(--karte);backdrop-filter:blur(6px);
+    border-radius:14px;overflow:hidden;box-shadow:var(--schatten);margin-bottom:16px;}
+  th{background:linear-gradient(135deg,#2E7D32,#388e3c);color:#fff;padding:12px 14px;text-align:left;font-size:.9rem;letter-spacing:.2px;}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.92rem;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#f0f7f0;}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;
+    background:var(--karte);backdrop-filter:blur(6px);padding:22px;border-radius:16px;box-shadow:var(--schatten);margin-bottom:18px;}
+  label{display:block;font-size:.82rem;color:var(--grau);margin-bottom:4px;font-weight:600;}
+  input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--border);
+    border-radius:8px;font-size:.92rem;background:#fff;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gruen-mittel);}
+  .btn{background:linear-gradient(135deg,#2E7D32,#388e3c);color:#fff;border:none;padding:10px 20px;border-radius:10px;
+    font-size:.92rem;font-weight:600;cursor:pointer;transition:.18s;box-shadow:0 2px 8px rgba(46,125,50,.3);}
+  .btn:hover{background:linear-gradient(135deg,#1b5e20,#2E7D32);transform:translateY(-1px);box-shadow:0 4px 12px rgba(46,125,50,.4);}
+  .btn-sec{background:#eee;color:var(--text);}
+  .btn-sec:hover{background:#ddd;}
+  .btn-del{background:none;color:var(--rot);border:none;cursor:pointer;font-size:1.1rem;padding:2px 6px;}
+  .btn-del:hover{color:#8e0000;}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:flex-end;}
+  .full{grid-column:1/-1;}
+  .badge{padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600;}
+  .badge.ok{background:var(--gruen-hell);color:var(--gruen);}
+  .badge.warn{background:#fff3cd;color:#8a6d00;}
+  .badge.danger{background:#fdecea;color:var(--rot);}
+  .empty{text-align:center;color:var(--grau);padding:30px;font-style:italic;}
+  .bar-wrap{background:#eee;border-radius:20px;height:22px;overflow:hidden;margin-top:6px;}
+  .bar{height:100%;background:var(--gruen-mittel);border-radius:20px;transition:.4s;
+    text-align:right;color:#fff;font-size:.75rem;line-height:22px;padding-right:8px;}
+  /* Rechnungsvorschau */
+  #rechnung-vorschau{background:#fff;padding:40px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1);
+    max-width:800px;margin:20px auto;}
+  .rvz-head{display:flex;justify-content:space-between;margin-bottom:30px;}
+  .rvz-head .absender{font-size:.85rem;color:var(--grau);}
+  .rvz-title{font-size:1.6rem;color:var(--gruen);margin:20px 0;}
+  #rechnung-vorschau table{box-shadow:none;}
+  .rvz-summe{text-align:right;margin-top:16px;font-size:1.1rem;}
+  .rvz-hinweis{margin-top:26px;font-size:.85rem;color:var(--grau);border-top:1px solid var(--border);padding-top:14px;}
+  @media print{
+    header,nav,.actions,.no-print{display:none!important;}
+    body{background:#fff;} main{padding:0;}
+    #rechnung-vorschau{box-shadow:none;margin:0;}
+  }
+  .hint{background:linear-gradient(135deg,#e8f5e0,#dcefd4);border-radius:12px;padding:14px 18px;font-size:.88rem;
+    margin-bottom:18px;color:#1b5e20;border-left:4px solid var(--gruen-mittel);box-shadow:0 2px 6px rgba(30,60,30,.06);}
+
+  /* iPhone-Optimierung */
+  html { -webkit-text-size-adjust: 100%; }
+  body { padding-bottom: env(safe-area-inset-bottom); background-attachment: scroll; }
+  button, input, select, textarea { touch-action: manipulation; }
+  input, select, textarea { font-size: 16px; min-height: 44px; }
+  nav { overflow-x: auto; flex-wrap: nowrap; justify-content:flex-start; padding:8px 10px; -webkit-overflow-scrolling:touch; }
+  nav button { flex:0 0 auto; white-space:nowrap; min-height:44px; padding:10px 13px; }
+  main { padding:16px; }
+  .form-grid { padding:16px; grid-template-columns:1fr; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .card { padding:15px; min-width:0; }
+  .card .value { font-size:1.25rem; overflow-wrap:anywhere; }
+  table { display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  th,td { white-space:nowrap; }
+  #rechnung-vorschau { padding:18px; overflow-wrap:anywhere; }
+  .actions .btn, .form-grid .btn { min-height:44px; }
+  .photo-preview { max-width:100%; max-height:180px; display:block; margin-top:8px; border-radius:8px; }
+  @media (min-width:700px) {
+    .form-grid { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
+    main { padding:26px; }
+    .cards { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🥾</span>
+  <h1>Wanderführerin – Verwaltungs-Dashboard</h1>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('dashboard',this)">📊 Übersicht</button>
+  <button onclick="showTab('einnahmen',this)">💰 Einnahmen</button>
+  <button onclick="showTab('ausgaben',this)">🧾 Ausgaben</button>
+  <button onclick="showTab('fahrten',this)">🚗 Fahrten</button>
+  <button onclick="showTab('wanderungen',this)">🗺️ Wanderungen</button>
+  <button onclick="showTab('rechnung',this)">📄 Rechnung erstellen</button>
+  <button onclick="showTab('daten',this)">⚙️ Daten</button>
+</nav>
+
+<main>
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashboard" class="tab active">
+    <h2>Übersicht</h2>
+    <div class="cards">
+      <div class="card pos"><div class="label">Einnahmen gesamt</div><div class="value" id="d-einnahmen">0 €</div></div>
+      <div class="card neg"><div class="label">Ausgaben gesamt</div><div class="value" id="d-ausgaben">0 €</div></div>
+      <div class="card"><div class="label">Gewinn / Verlust</div><div class="value" id="d-gewinn">0 €</div></div>
+      <div class="card info"><div class="label">Gefahrene km (Pauschale)</div><div class="value" id="d-km">0 €</div></div>
+      <div class="card"><div class="label">Anzahl Wanderungen</div><div class="value" id="d-touren">0</div></div>
+      <div class="card"><div class="label">Teilnehmende gesamt</div><div class="value" id="d-teilnehmer">0</div></div>
+    </div>
+
+    <h3>Kleinunternehmer-Status (Grenze 25.000 € Umsatz)</h3>
+    <div class="bar-wrap"><div class="bar" id="ku-bar">0 €</div></div>
+    <p id="ku-status" style="margin-top:8px;"></p>
+
+    <h3>Ausgaben nach Kategorie</h3>
+    <table><thead><tr><th>Kategorie</th><th style="text-align:right">Summe</th></tr></thead>
+      <tbody id="kat-tabelle"></tbody></table>
+  </section>
+
+  <!-- ============ EINNAHMEN ============ -->
+  <section id="einnahmen" class="tab">
+    <h2>Einnahmen</h2>
+    <div class="form-grid">
+      <div><label>Datum</label><input type="date" id="ein-datum"></div>
+      <div><label>Beleg-Nr.</label><input type="text" id="ein-beleg" placeholder="E-001"></div>
+      <div class="full"><label>Beschreibung</label><input type="text" id="ein-besch" placeholder="z.B. Frühlingswanderung Eifel"></div>
+      <div><label>Teilnehmende</label><input type="number" id="ein-tn" placeholder="8"></div>
+      <div><label>Betrag (€)</label><input type="number" step="0.01" id="ein-betrag" placeholder="200"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" onclick="addEinnahme()">+ Hinzufügen</button></div>
+    </div>
+    <table><thead><tr><th>Datum</th><th>Beleg</th><th>Beschreibung</th><th>TN</th><th style="text-align:right">Betrag</th><th></th></tr></thead>
+      <tbody id="ein-tabelle"></tbody></table>
+  </section>
+
+  <!-- ============ AUSGABEN ============ -->
+  <section id="ausgaben" class="tab">
+    <h2>Ausgaben</h2>
+    <div class="form-grid">
+      <div><label>Datum</label><input type="date" id="aus-datum"></div>
+      <div><label>Beleg-Nr.</label><input type="text" id="aus-beleg" placeholder="A-001"></div>
+      <div class="full"><label>Beschreibung</label><input type="text" id="aus-besch" placeholder="z.B. Betriebshaftpflicht"></div>
+      <div><label>Kategorie</label><select id="aus-kat">
+        <option>Versicherung</option><option>Ausrüstung</option><option>Fahrtkosten</option>
+        <option>Fortbildung</option><option>Werbung</option><option>Bürobedarf</option>
+        <option>Gebühren</option><option>Sonstiges</option></select></div>
+      <div><label>Betrag (€)</label><input type="number" step="0.01" id="aus-betrag" placeholder="180"></div>
+      <div class="full"><label>Belegfoto (optional)</label><input type="file" id="aus-foto" accept="image/*"><small>Du kannst ein Foto aufnehmen oder ein Bild auswählen. Es wird mit dem Ausgabeneintrag auf diesem Gerät gespeichert.</small><img id="aus-foto-vorschau" class="photo-preview" alt="Belegvorschau" hidden></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" onclick="addAusgabe()">+ Hinzufügen</button></div>
+    </div>
+    <table><thead><tr><th>Datum</th><th>Beleg</th><th>Beschreibung</th><th>Kategorie</th><th style="text-align:right">Betrag</th><th></th></tr></thead>
+      <tbody id="aus-tabelle"></tbody></table>
+  </section>
+
+  <!-- ============ FAHRTEN ============ -->
+  <section id="fahrten" class="tab">
+    <h2>Fahrten (Kilometerpauschale 0,30 €/km)</h2>
+    <div class="form-grid">
+      <div><label>Datum</label><input type="date" id="fahr-datum"></div>
+      <div><label>Anlass</label><input type="text" id="fahr-anlass" placeholder="Wanderung Eifel"></div>
+      <div class="full"><label>Strecke (Von–Nach)</label><input type="text" id="fahr-strecke" placeholder="Köln–Nettersheim"></div>
+      <div><label>km gesamt (Hin+Rück)</label><input type="number" id="fahr-km" placeholder="160"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" onclick="addFahrt()">+ Hinzufügen</button></div>
+    </div>
+    <table><thead><tr><th>Datum</th><th>Anlass</th><th>Strecke</th><th style="text-align:right">km</th><th style="text-align:right">Pauschale</th><th></th></tr></thead>
+      <tbody id="fahr-tabelle"></tbody></table>
+  </section>
+
+  <!-- ============ WANDERUNGEN ============ -->
+  <section id="wanderungen" class="tab">
+    <h2>Geplante & durchgeführte Wanderungen</h2>
+    <div class="form-grid">
+      <div><label>Datum</label><input type="date" id="wan-datum"></div>
+      <div class="full"><label>Titel der Wanderung</label><input type="text" id="wan-titel" placeholder="Kräuterwanderung Bergisches Land"></div>
+      <div><label>Treffpunkt / Ort</label><input type="text" id="wan-ort" placeholder="Bahnhof Overath"></div>
+      <div><label>Dauer</label><input type="text" id="wan-dauer" placeholder="3 Std / 12 km"></div>
+      <div><label>Teilnehmende</label><input type="number" id="wan-tn" placeholder="8"></div>
+      <div><label>Preis p.P. (€)</label><input type="number" step="0.01" id="wan-preis" placeholder="25"></div>
+      <div><label>Status</label><select id="wan-status">
+        <option>geplant</option><option>durchgeführt</option><option>abgesagt</option></select></div>
+      <div class="full"><label>Notizen</label><textarea id="wan-notiz" rows="2" placeholder="Besonderheiten, Route, Ausrüstung..."></textarea></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" onclick="addWanderung()">+ Hinzufügen</button></div>
+    </div>
+    <table><thead><tr><th>Datum</th><th>Titel</th><th>Ort</th><th>Dauer</th><th>TN</th><th>Preis</th><th>Status</th><th></th></tr></thead>
+      <tbody id="wan-tabelle"></tbody></table>
+  </section>
+
+  <!-- ============ RECHNUNG ============ -->
+  <section id="rechnung" class="tab">
+    <h2>Rechnung erstellen</h2>
+    <div class="hint">💡 Als Kleinunternehmerin (§19 UStG) weist du keine Umsatzsteuer aus – der Hinweis wird automatisch ergänzt. Deine Absenderdaten kannst du im Reiter „Daten" speichern.</div>
+    <div class="form-grid">
+      <div><label>Rechnungs-Nr.</label><input type="text" id="r-nr" placeholder="2025-001"></div>
+      <div><label>Rechnungsdatum</label><input type="date" id="r-datum"></div>
+      <div><label>Leistungsdatum</label><input type="date" id="r-leistung"></div>
+      <div class="full"><label>Kunde (Name / Anschrift)</label><textarea id="r-kunde" rows="3" placeholder="Max Mustermann&#10;Musterstraße 1&#10;50667 Köln"></textarea></div>
+      <div class="full"><label>Leistungsbeschreibung</label><input type="text" id="r-besch" placeholder="Geführte Kräuterwanderung am 15.05.2025"></div>
+      <div><label>Menge (z.B. Personen)</label><input type="number" id="r-menge" value="1"></div>
+      <div><label>Einzelpreis (€)</label><input type="number" step="0.01" id="r-preis" placeholder="25"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="rechnungVorschau()">Vorschau erstellen</button>
+      <button class="btn btn-sec" onclick="window.print()">🖨️ Drucken / als PDF speichern</button>
+    </div>
+    <div id="rechnung-vorschau" style="display:none;"></div>
+  </section>
+
+  <!-- ============ DATEN ============ -->
+  <section id="daten" class="tab">
+    <h2>Einstellungen & Datensicherung</h2>
+    <h3>Deine Absenderdaten (für Rechnungen)</h3>
+    <div class="form-grid">
+      <div class="full"><label>Name</label><input type="text" id="s-name" placeholder="Anna Musterfrau – Wanderführung"></div>
+      <div class="full"><label>Anschrift</label><textarea id="s-adresse" rows="2" placeholder="Waldweg 5&#10;50667 Köln"></textarea></div>
+      <div><label>Steuernummer</label><input type="text" id="s-steuer" placeholder="123/4567/8901"></div>
+      <div><label>IBAN</label><input type="text" id="s-iban" placeholder="DE00 0000 0000 0000 0000 00"></div>
+      <div><label>E-Mail / Telefon</label><input type="text" id="s-kontakt" placeholder="anna@example.de"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" onclick="saveSettings()">Speichern</button></div>
+    </div>
+    <div class="hint">🔒 Diese Version sendet keine Buchhaltungsdaten ins Internet. Sie speichert sie lokal im Browser-Speicher dieses iPhones (IndexedDB, mit localStorage-Fallback). Bitte regelmäßig ein Backup exportieren. Wenn du die HTML-Datei in einer anderen App oder einem anderen Browser öffnest, kann das ein anderer Speicherbereich sein.</div>
+    <p id="storage-status" class="hint" role="status">Speicher wird geprüft …</p><p class="hint">Wichtig: iOS kann lokale Browserdaten bei Speicherknappheit oder nach dem Löschen von Website-Daten entfernen. Ein Export-Backup ist deshalb weiterhin notwendig. Die dauerhafte Speicherung beim Öffnen über die Dateien-App muss auf deinem iPhone praktisch getestet werden.</p>
+    <h3>Datensicherung</h3>
+    <div class="actions">
+      <button class="btn" onclick="exportData()">⬇️ Alle Daten exportieren (Backup)</button>
+      <label class="btn btn-sec" style="cursor:pointer">⬆️ Backup importieren
+        <input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+      <button class="btn btn-sec" onclick="exportCSV()">📑 EÜR als CSV exportieren</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============ DATENSPEICHER ============ */
+const KEY='wanderfuehrer_data_v1';
+const IDB_NAME='wanderfuehrerin_local_v12';
+const IDB_STORE='appdata';
+let db = {einnahmen:[],ausgaben:[],fahrten:[],wanderungen:[],settings:{}};
+let idb = null;
+function openLocalDB(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){ reject(new Error('IndexedDB nicht verfügbar')); return; }
+    const req=indexedDB.open(IDB_NAME,1);
+    req.onupgradeneeded=()=>{ const d=req.result; if(!d.objectStoreNames.contains(IDB_STORE)) d.createObjectStore(IDB_STORE); };
+    req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error||new Error('Datenbankfehler'));
+  });
+}
+function idbGet(){ return new Promise((resolve,reject)=>{ const tx=idb.transaction(IDB_STORE,'readonly'); const r=tx.objectStore(IDB_STORE).get(KEY); r.onsuccess=()=>resolve(r.result||null); r.onerror=()=>reject(r.error); }); }
+function idbSet(value){ return new Promise((resolve,reject)=>{ const tx=idb.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).put(value,KEY); tx.oncomplete=()=>resolve(); tx.onerror=()=>reject(tx.error); tx.onabort=()=>reject(tx.error); }); }
+function emptyData(){ return {einnahmen:[],ausgaben:[],fahrten:[],wanderungen:[],settings:{}}; }
+async function initStorage(){
+  const status=document.getElementById('storage-status');
+  try {
+    idb=await openLocalDB();
+    const stored=await idbGet();
+    if(stored) db=stored;
+    else { const legacy=localStorage.getItem(KEY); db=legacy?JSON.parse(legacy):emptyData(); await idbSet(db); }
+    status.textContent='Lokaler iPhone-Speicher aktiv (IndexedDB). Es werden keine Buchhaltungsdaten an einen Server übertragen.';
+    if(navigator.storage && navigator.storage.persist){ try { await navigator.storage.persist(); } catch(e){} }
+  } catch(err) {
+    try { const legacy=localStorage.getItem(KEY); db=legacy?JSON.parse(legacy):emptyData(); }
+    catch(e){ db=emptyData(); }
+    status.textContent='Hinweis: Der erweiterte lokale Speicher ist in dieser Öffnungsart nicht verfügbar. Es wird der Browser-Fallback genutzt. Bitte nach jedem Eintrag ein Backup exportieren und die Datei möglichst immer auf dieselbe Weise öffnen.';
+  }
+  loadSettings(); renderAll();
+}
+function save(){
+  renderAll();
+  const snapshot=JSON.parse(JSON.stringify(db));
+  if(idb) idbSet(snapshot).catch(()=>{ document.getElementById('storage-status').textContent='Speicherfehler: Bitte sofort ein Backup exportieren.'; });
+  try { localStorage.setItem(KEY,JSON.stringify(snapshot)); } catch(e) { /* IndexedDB bleibt Hauptspeicher */ }
+}
+function fmt(n){ return (Number(n)||0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'; }
+function fdate(d){ if(!d) return ''; const p=d.split('-'); return p.length===3?`${p[2]}.${p[1]}.${p[0]}`:d; }
+
+/* ============ TABS ============ */
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ============ EINNAHMEN ============ */
+function addEinnahme(){
+  const e={datum:val('ein-datum'),beleg:val('ein-beleg'),besch:val('ein-besch'),
+           tn:val('ein-tn'),betrag:parseFloat(val('ein-betrag'))||0};
+  if(!e.besch||!e.betrag){alert('Bitte Beschreibung und Betrag angeben.');return;}
+  db.einnahmen.push(e); save();
+  ['ein-datum','ein-beleg','ein-besch','ein-tn','ein-betrag'].forEach(clr);
+}
+/* ============ AUSGABEN ============ */
+async function addAusgabe(){
+  const a={datum:val('aus-datum'),beleg:val('aus-beleg'),besch:val('aus-besch'),
+           kat:val('aus-kat'),betrag:parseFloat(val('aus-betrag'))||0,foto:null};
+  if(!a.besch||!a.betrag){alert('Bitte Beschreibung und Betrag angeben.');return;}
+  const file=document.getElementById('aus-foto').files[0];
+  if(file){
+    if(file.size>8*1024*1024){alert('Das Foto ist größer als 8 MB. Bitte ein kleineres Bild auswählen.');return;}
+    a.foto=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+  }
+  db.ausgaben.push(a); save();
+  ['aus-datum','aus-beleg','aus-besch','aus-betrag'].forEach(clr);
+  document.getElementById('aus-foto').value=''; document.getElementById('aus-foto-vorschau').hidden=true;
+}
+/* ============ FAHRTEN ============ */
+function addFahrt(){
+  const f={datum:val('fahr-datum'),anlass:val('fahr-anlass'),strecke:val('fahr-strecke'),
+           km:parseFloat(val('fahr-km'))||0};
+  f.pauschale=f.km*0.30;
+  if(!f.anlass||!f.km){alert('Bitte Anlass und Kilometer angeben.');return;}
+  db.fahrten.push(f); save();
+  ['fahr-datum','fahr-anlass','fahr-strecke','fahr-km'].forEach(clr);
+}
+/* ============ WANDERUNGEN ============ */
+function addWanderung(){
+  const w={datum:val('wan-datum'),titel:val('wan-titel'),ort:val('wan-ort'),dauer:val('wan-dauer'),
+           tn:val('wan-tn'),preis:parseFloat(val('wan-preis'))||0,status:val('wan-status'),notiz:val('wan-notiz')};
+  if(!w.titel){alert('Bitte einen Titel angeben.');return;}
+  db.wanderungen.push(w); save();
+  ['wan-datum','wan-titel','wan-ort','wan-dauer','wan-tn','wan-preis','wan-notiz'].forEach(clr);
+}
+function del(arr,i){ if(confirm('Wirklich löschen?')){db[arr].splice(i,1);save();} }
+
+/* ============ HELFER ============ */
+function val(id){return document.getElementById(id).value;}
+function clr(id){document.getElementById(id).value='';}
+
+/* ============ RENDER ============ */
+function renderAll(){
+  // Einnahmen
+  let t=document.getElementById('ein-tabelle'); t.innerHTML='';
+  db.einnahmen.forEach((e,i)=>t.innerHTML+=`<tr><td>${fdate(e.datum)}</td><td>${e.beleg||''}</td>
+    <td>${e.besch}</td><td>${e.tn||''}</td><td style="text-align:right">${fmt(e.betrag)}</td>
+    <td><button class="btn-del" onclick="del('einnahmen',${i})">🗑️</button></td></tr>`);
+  if(!db.einnahmen.length) t.innerHTML='<tr><td colspan="6" class="empty">Noch keine Einnahmen erfasst.</td></tr>';
+  // Ausgaben
+  t=document.getElementById('aus-tabelle'); t.innerHTML='';
+  db.ausgaben.forEach((a,i)=>t.innerHTML+=`<tr><td>${fdate(a.datum)}</td><td>${a.beleg||''}</td>
+    <td>${a.besch}</td><td>${a.kat}</td><td style="text-align:right">${fmt(a.betrag)}${a.foto?'<br><a href="'+a.foto+'" target="_blank" rel="noopener">Belegfoto ansehen</a>':''}</td>
+    <td><button class="btn-del" onclick="del('ausgaben',${i})">🗑️</button></td></tr>`);
+  if(!db.ausgaben.length) t.innerHTML='<tr><td colspan="6" class="empty">Noch keine Ausgaben erfasst.</td></tr>';
+  // Fahrten
+  t=document.getElementById('fahr-tabelle'); t.innerHTML='';
+  db.fahrten.forEach((f,i)=>t.innerHTML+=`<tr><td>${fdate(f.datum)}</td><td>${f.anlass}</td>
+    <td>${f.strecke||''}</td><td style="text-align:right">${f.km}</td>
+    <td style="text-align:right">${fmt(f.pauschale)}</td>
+    <td><button class="btn-del" onclick="del('fahrten',${i})">🗑️</button></td></tr>`);
+  if(!db.fahrten.length) t.innerHTML='<tr><td colspan="6" class="empty">Noch keine Fahrten erfasst.</td></tr>';
+  // Wanderungen
+  t=document.getElementById('wan-tabelle'); t.innerHTML='';
+  const badgeMap={'geplant':'warn','durchgeführt':'ok','abgesagt':'danger'};
+  db.wanderungen.forEach((w,i)=>t.innerHTML+=`<tr><td>${fdate(w.datum)}</td><td>${w.titel}</td>
+    <td>${w.ort||''}</td><td>${w.dauer||''}</td><td>${w.tn||''}</td><td>${w.preis?fmt(w.preis):''}</td>
+    <td><span class="badge ${badgeMap[w.status]||''}">${w.status}</span></td>
+    <td><button class="btn-del" onclick="del('wanderungen',${i})">🗑️</button></td></tr>`);
+  if(!db.wanderungen.length) t.innerHTML='<tr><td colspan="8" class="empty">Noch keine Wanderungen erfasst.</td></tr>';
+
+  // Dashboard-Kennzahlen
+  const sumE=db.einnahmen.reduce((s,e)=>s+e.betrag,0);
+  const sumA=db.ausgaben.reduce((s,a)=>s+a.betrag,0);
+  const sumKm=db.fahrten.reduce((s,f)=>s+f.pauschale,0);
+  const sumTN=db.einnahmen.reduce((s,e)=>s+(parseInt(e.tn)||0),0);
+  document.getElementById('d-einnahmen').textContent=fmt(sumE);
+  document.getElementById('d-ausgaben').textContent=fmt(sumA);
+  const gewinn=sumE-sumA;
+  const g=document.getElementById('d-gewinn'); g.textContent=fmt(gewinn);
+  g.parentElement.className='card '+(gewinn>=0?'pos':'neg');
+  document.getElementById('d-km').textContent=fmt(sumKm);
+  document.getElementById('d-touren').textContent=db.wanderungen.length;
+  document.getElementById('d-teilnehmer').textContent=sumTN;
+
+  // Kleinunternehmer-Balken
+  const grenze=25000, pct=Math.min(100,sumE/grenze*100);
+  const bar=document.getElementById('ku-bar');
+  bar.style.width=Math.max(pct,8)+'%'; bar.textContent=fmt(sumE);
+  const st=document.getElementById('ku-status');
+  if(sumE>grenze){bar.style.background='#c62828';st.innerHTML='<span class="badge danger">⚠️ Grenze überschritten – Regelbesteuerung prüfen!</span>';}
+  else if(pct>80){bar.style.background='#f9a825';st.innerHTML='<span class="badge warn">Achtung: Du näherst dich der Grenze.</span>';}
+  else {bar.style.background='#66BB6A';st.innerHTML='<span class="badge ok">✅ Im grünen Bereich (Kleinunternehmer möglich).</span>';}
+
+  // Kategorien
+  const kats={}; db.ausgaben.forEach(a=>kats[a.kat]=(kats[a.kat]||0)+a.betrag);
+  const kt=document.getElementById('kat-tabelle'); kt.innerHTML='';
+  Object.keys(kats).sort((a,b)=>kats[b]-kats[a]).forEach(k=>
+    kt.innerHTML+=`<tr><td>${k}</td><td style="text-align:right">${fmt(kats[k])}</td></tr>`);
+  if(!Object.keys(kats).length) kt.innerHTML='<tr><td colspan="2" class="empty">Noch keine Ausgaben.</td></tr>';
+}
+
+/* ============ RECHNUNG ============ */
+function rechnungVorschau(){
+  const s=db.settings||{};
+  const menge=parseFloat(val('r-menge'))||1, preis=parseFloat(val('r-preis'))||0;
+  const gesamt=menge*preis;
+  const div=document.getElementById('rechnung-vorschau');
+  div.style.display='block';
+  div.innerHTML=`
+    <div class="rvz-head">
+      <div><b>${s.name||'[Dein Name]'}</b><br>
+        <span class="absender">${(s.adresse||'[Deine Adresse]').replace(/\n/g,'<br>')}</span></div>
+      <div class="absender" style="text-align:right">
+        ${s.kontakt?s.kontakt+'<br>':''}
+        ${s.steuer?'Steuernr.: '+s.steuer:''}</div>
+    </div>
+    <div class="absender" style="border-bottom:1px solid #eee;padding-bottom:8px;">
+      ${s.name||'[Dein Name]'} · ${(s.adresse||'').replace(/\n/g,', ')}</div>
+    <div style="margin:20px 0;white-space:pre-line;">${val('r-kunde')||'[Kundenadresse]'}</div>
+    <div class="rvz-title">Rechnung Nr. ${val('r-nr')||'[Nr.]'}</div>
+    <div class="absender">Rechnungsdatum: ${fdate(val('r-datum'))||'[Datum]'} &nbsp;|&nbsp;
+      Leistungsdatum: ${fdate(val('r-leistung'))||'[Datum]'}</div>
+    <table style="margin-top:20px"><thead><tr><th>Beschreibung</th><th style="text-align:right">Menge</th>
+      <th style="text-align:right">Einzelpreis</th><th style="text-align:right">Gesamt</th></tr></thead>
+      <tbody><tr><td>${val('r-besch')||'[Leistung]'}</td><td style="text-align:right">${menge}</td>
+      <td style="text-align:right">${fmt(preis)}</td><td style="text-align:right">${fmt(gesamt)}</td></tr></tbody></table>
+    <div class="rvz-summe"><b>Rechnungsbetrag: ${fmt(gesamt)}</b></div>
+    <div class="rvz-hinweis">
+      Gemäß § 19 UStG (Kleinunternehmerregelung) wird keine Umsatzsteuer berechnet.<br>
+      Bitte überweisen Sie den Betrag innerhalb von 14 Tagen auf folgendes Konto:<br>
+      ${s.iban?'IBAN: '+s.iban:'[IBAN]'} &nbsp;|&nbsp; Inhaber: ${s.name||'[Name]'}<br><br>
+      Vielen Dank für Ihre Teilnahme und Ihr Vertrauen! 🥾
+    </div>`;
+  div.scrollIntoView({behavior:'smooth'});
+}
+
+/* ============ EINSTELLUNGEN ============ */
+function saveSettings(){
+  db.settings={name:val('s-name'),adresse:val('s-adresse'),steuer:val('s-steuer'),
+               iban:val('s-iban'),kontakt:val('s-kontakt')};
+  save(); alert('Absenderdaten gespeichert ✓');
+}
+function loadSettings(){
+  const s=db.settings||{};
+  if(s.name)document.getElementById('s-name').value=s.name;
+  if(s.adresse)document.getElementById('s-adresse').value=s.adresse;
+  if(s.steuer)document.getElementById('s-steuer').value=s.steuer;
+  if(s.iban)document.getElementById('s-iban').value=s.iban;
+  if(s.kontakt)document.getElementById('s-kontakt').value=s.kontakt;
+}
+
+/* ============ EXPORT / IMPORT ============ */
+function exportData(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='wanderfuehrer_backup_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+}
+function importData(ev){
+  const file=ev.target.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{try{const imported=JSON.parse(e.target.result); if(!imported||!Array.isArray(imported.einnahmen)||!Array.isArray(imported.ausgaben)) throw new Error('Ungültiges Backup'); db=imported; save(); loadSettings(); alert('Backup importiert ✓');}
+    catch(err){alert('Fehler beim Import. Das Backup wurde nicht übernommen.');} finally { ev.target.value=''; }};
+  r.readAsText(file);
+}
+function exportCSV(){
+  let csv='Typ;Datum;Beleg/Kategorie;Beschreibung;Betrag\n';
+  db.einnahmen.forEach(e=>csv+=`Einnahme;${e.datum};${e.beleg||''};${e.besch};${e.betrag}\n`);
+  db.ausgaben.forEach(a=>csv+=`Ausgabe;${a.datum};${a.kat};${a.besch};${a.betrag}\n`);
+  db.fahrten.forEach(f=>csv+=`Fahrt;${f.datum};${f.km} km;${f.anlass} (${f.strecke||''});${f.pauschale.toFixed(2)}\n`);
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='EUER_export.csv'; a.click();
+}
+
+/* ============ INIT ============ */
+document.getElementById('aus-foto').addEventListener('change',function(){
+  const file=this.files[0], img=document.getElementById('aus-foto-vorschau');
+  if(!file){img.hidden=true;return;}
+  if(file.size>8*1024*1024){alert('Das Foto ist größer als 8 MB.');this.value='';img.hidden=true;return;}
+  const reader=new FileReader(); reader.onload=()=>{img.src=reader.result;img.hidden=false;}; reader.readAsDataURL(file);
+});
+initStorage();
+</script>
+</body>
+</html>
